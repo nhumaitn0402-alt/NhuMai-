@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiệm ảnh Tết lớp mình · Cô Mai Tiểu Học</title>
+<style>
+/*FONTS*/
+:root{--ink:#1b2b4b;--muted:#5d6b85;--cream:#fffaf2;--sun:#ffcf3d;--red:#c8202f;--red-d:#9c1323;--line:#ead9c0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.5 "Be Vietnam Pro","Segoe UI",Arial,sans-serif}
+h1,h2,.ten{font-family:"Baloo 2","Segoe UI",sans-serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 28px;background:var(--red);color:#fff}
+header .ten{font-size:24px}
+header a{color:#fff;font-size:15px}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 56px}
+h1{font-size:clamp(30px,4.4vw,46px);color:var(--red-d)}
+.dan{color:var(--muted);margin:6px 0 24px;max-width:60ch}
+button,.nut{font:700 17px/1.2 "Be Vietnam Pro","Segoe UI",sans-serif;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:13px 18px;cursor:pointer;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.nut:hover{border-color:var(--red)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #2f7fd6;outline-offset:2px}
+.chinh{background:var(--red);border-color:var(--red);color:#fff}
+.chinh:hover{background:var(--red-d)}
+#ds{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.the{display:flex;flex-direction:column;align-items:stretch;padding:14px 14px 18px;text-align:left;border-radius:20px;gap:4px;justify-content:flex-start}
+.the canvas{width:100%;aspect-ratio:2/3;border-radius:10px;display:block;margin-bottom:8px}
+.the .ten{font-size:22px}
+.the small{font-weight:500;font-size:15px;color:var(--muted);line-height:1.45}
+#chup{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.san{position:relative;display:flex;justify-content:center}
+#to{height:min(calc(100vh - 130px),900px);max-width:100%;aspect-ratio:2/3;object-fit:contain;border-radius:10px;box-shadow:0 8px 28px #7a3b1b33;touch-action:none;cursor:grab}
+#dem{position:absolute;inset:0;display:grid;place-items:center;font:800 min(34vh,260px)/1 "Baloo 2";color:#fff;-webkit-text-stroke:10px var(--red);paint-order:stroke fill;pointer-events:none}
+#chop{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#chop.on{animation:chop .35s}
+@keyframes chop{from{opacity:.95}to{opacity:0}}
+.bang{display:flex;flex-direction:column;gap:16px}
+.bang h2{font-size:28px;color:var(--red-d)}
+.bang p{margin:0;font-size:16px}
+.hang{display:flex;gap:10px;flex-wrap:wrap}
+.hang>*{flex:1 1 auto}
+#nutchup{font-size:22px;min-height:66px}
+label{display:block;font-weight:700;font-size:15px}
+input[type=text],select{width:100%;margin-top:5px;font:500 17px "Be Vietnam Pro","Segoe UI",sans-serif;color:var(--ink);padding:11px 13px;border:2px solid var(--line);border-radius:12px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+#tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+#tags button{padding:8px 12px;min-height:42px;font-size:15px;border-radius:21px}
+#tags [aria-pressed=true]{background:var(--sun);border-color:#d99a00}
+#loi{background:#fff1c9;border-radius:12px;padding:12px 14px}
+.gioi{border-top:2px dashed var(--line);padding-top:16px}
+footer{text-align:center;color:var(--muted);font-size:15px;padding:0 20px 28px}
+#toin{display:none}
+@media(max-width:900px){#chup{grid-template-columns:1fr}#to{height:auto;width:100%;max-width:520px}#ds{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}header a{display:none}}
+@media(prefers-reduced-motion:reduce){#chop.on{animation:none}}
+@media print{@page{size:A4;margin:8mm}body{background:#fff}header,main,footer{display:none}#toin{display:block;width:100%;max-height:275mm;object-fit:contain}}
+</style>
+</head>
+<body>
+<header><div class="ten">Tiệm ảnh Tết lớp mình</div><a href="https://comaitieuhoc-web.netlify.app/" target="_blank" rel="noopener">comaitieuhoc-web.netlify.app</a></header>
+<main>
+<section id="chon">
+  <h1>Lớp mình chụp khung nào trước?</h1>
+  <p class="dan">Chọn một khung, đứng vào chỗ trống rồi bấm chụp. Ảnh chỉ nằm trên máy này, không gửi đi đâu.</p>
+  <div id="ds"></div>
+</section>
+<section id="chup" hidden>
+  <div class="san"><canvas id="to" width="1200" height="1800" aria-label="Ảnh đang ghép"></canvas><div id="dem" aria-live="assertive"></div><div id="chop"></div></div>
+  <div class="bang">
+    <div><h2 id="ten"></h2><p id="huong" aria-live="polite"></p></div>
+    <p id="loi" role="alert" hidden></p>
+    <button class="chinh" id="nutchup">Chụp</button>
+    <div class="hang" id="xong" hidden><button class="chinh" id="tai">Tải ảnh về</button><button id="in">In khổ A4</button></div>
+    <div class="hang"><button id="file">Lấy ảnh có sẵn</button><button id="chuplai">Chụp lại</button><button id="doicam" hidden>Đổi camera</button></div>
+    <input type="file" id="tep" accept="image/*" multiple hidden>
+    <label>Phóng to khuôn mặt<input type="range" id="zoom" min="1" max="4" step="0.02"></label>
+    <button id="lat">Lật trái phải</button>
+    <label>Tên lớp<input type="text" id="lop" maxlength="18" value="Lớp 5A"></label>
+    <label id="nhanloi">Lời chúc của lớp<input type="text" id="chuc" maxlength="38"></label>
+    <div id="khutag" hidden><label for="tagrieng">Chọn 3 bảng hashtag, kéo trên ảnh để dời chỗ</label><div id="tags"></div><input type="text" id="tagrieng" maxlength="20" placeholder="Tự gõ một hashtag"></div>
+    <div class="gioi" id="moi" hidden><p id="moichu"></p><p style="margin-top:10px"><a class="nut" id="moilink" target="_blank" rel="noopener"></a></p></div>
+    <button id="ve">Chọn khung khác</button>
+  </div>
+</section>
+</main>
+<footer>Cô Mai Tiểu Học · Đồng hành cùng giáo viên lớp 5</footer>
+<img id="toin" alt="">
+<script>
+/*KHUNG*/
+/*MAY*/
+</script>
+</body>
+</html>
