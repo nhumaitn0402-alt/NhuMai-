@@ -1,0 +1,1 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/bia.html');await p.waitForTimeout(500);await p.screenshot({path:__dirname+'/bia_tiem-anh-tet.jpg',type:'jpeg',quality:93});await b.close()})()
