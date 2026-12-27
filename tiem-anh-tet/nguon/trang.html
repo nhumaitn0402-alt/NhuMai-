@@ -23,14 +23,14 @@ button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #2f7fd6;outline-offset:2px}
 .chinh{background:var(--red);border-color:var(--red);color:#fff}
 .chinh:hover{background:var(--red-d)}
-#ds{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#ds{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .the{display:flex;flex-direction:column;align-items:stretch;padding:14px 14px 18px;text-align:left;border-radius:20px;gap:4px;justify-content:flex-start}
-.the canvas{width:100%;aspect-ratio:3/4;border-radius:10px;display:block;margin-bottom:8px}
-.the .ten{font-size:25px}
+.the canvas{width:100%;aspect-ratio:2/3;border-radius:10px;display:block;margin-bottom:8px}
+.the .ten{font-size:22px}
 .the small{font-weight:500;font-size:15px;color:var(--muted);line-height:1.45}
 #chup{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
 .san{position:relative;display:flex;justify-content:center}
-#to{height:min(calc(100vh - 130px),900px);max-width:100%;aspect-ratio:3/4;object-fit:contain;border-radius:10px;box-shadow:0 8px 28px #7a3b1b33;touch-action:none;cursor:grab}
+#to{height:min(calc(100vh - 130px),900px);max-width:100%;aspect-ratio:2/3;object-fit:contain;border-radius:10px;box-shadow:0 8px 28px #7a3b1b33;touch-action:none;cursor:grab}
 #dem{position:absolute;inset:0;display:grid;place-items:center;font:800 min(34vh,260px)/1 "Baloo 2";color:#fff;-webkit-text-stroke:10px var(--red);paint-order:stroke fill;pointer-events:none}
 #chop{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #chop.on{animation:chop .35s}
@@ -65,7 +65,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:0 20px 28px}
   <div id="ds"></div>
 </section>
 <section id="chup" hidden>
-  <div class="san"><canvas id="to" width="1200" height="1600" aria-label="Ảnh đang ghép"></canvas><div id="dem" aria-live="assertive"></div><div id="chop"></div></div>
+  <div class="san"><canvas id="to" width="1200" height="1800" aria-label="Ảnh đang ghép"></canvas><div id="dem" aria-live="assertive"></div><div id="chop"></div></div>
   <div class="bang">
     <div><h2 id="ten"></h2><p id="huong" aria-live="polite"></p></div>
     <p id="loi" role="alert" hidden></p>

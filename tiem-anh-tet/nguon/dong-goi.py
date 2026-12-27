@@ -13,4 +13,7 @@ for goi, ten, dam in [("baloo-2", "Baloo 2", 800), ("be-vietnam-pro", "Be Vietna
 h = (o / "trang.html").read_text()
 for moc, nd in [("/*FONTS*/", css), ("/*KHUNG*/", (o / "khung.js").read_text()), ("/*MAY*/", (o / "may.js").read_text())]:
     h = h.replace(moc, nd)
+for f in o.glob("*.webp"):
+    h = h.replace(f"/*WEBP {f.stem}*/", "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode())
+assert "/*WEBP" not in h
 (o.parent / "index.html").write_text(h)
